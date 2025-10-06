@@ -1,0 +1,332 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATTITUDE - The Family Salon</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-beige">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="attitude">ATTITUDE</span> <span class="family-salon">The Family Salon</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero text-center py-5">
+    <div class="container">
+      <h1 class="display-4">Welcome to <span class="attitude">ATTITUDE</span></h1>
+      <p class="lead">Your family-friendly salon for hair, nails, and beauty.</p>
+      <a href="booking.html" class="btn btn-orange btn-lg">Book Now</a>
+    </div>
+  </section>
+
+  <!-- Featured Services -->
+  <section class="services py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">OUR SERVICES</h2>
+      <h2 class="text-center mb-4">For Ladies</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card">
+            <img src="facial image.jpg" class="card-img-top" alt="Haircut">
+            <div class="card-body">
+              <h5 class="card-title">FACIALS AND RITUALS</h5>
+              <p class="card-text">
+                <ul><li>Bleach</li>
+                  <li>Luxury Facials/Rituals</li>
+                      <li>Clean Ups</li>
+                        <li>Body Polishing/Rejuvenation</li>
+                          <li>Threading</ul></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card">
+            <img src="nail image.jpg" class="card-img-top" alt="Hair Coloring">
+            <div class="card-body">
+              <h5 class="card-title">NAIL CARE</h5>
+              <p class="card-text">
+                <ul><li>Nail Paint</li>
+                  <li>Nail Art</li>
+                    <li>Nail Filling</li>
+                    <li>Gel Nails</li>
+                    <li>Acrylic Nails</li></ul></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card">
+            <img src="hand and feet.jpg" class="card-img-top" alt="Manicure">
+            <div class="card-body">
+              <h5 class="card-title">HAND AND FEET</h5>
+              <p class="card-text">
+                <ul><li>Manicure</li>
+                  <li>Spa Pedicure</li>
+                    <li>Pedicure</li>
+                      <li>Waxing</li>
+                        <li>Spa Manicure</ul></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card">
+            <img src="haircolor image.jpg" class="card-img-top" alt="Manicure">
+            <div class="card-body">
+              <h5 class="card-title">HAIR TEXTURE</h5>
+              <p class="card-text">
+                <ul><li>Rebonding</li>
+                  <li>Perming</li>
+                    <li>Keratin</li>
+                      <li>Colour Protection</li>
+                        <li>Smoothening</li></ul></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card">
+            <img src="makeup image.jpg" class="card-img-top" alt="Manicure">
+            <div class="card-body">
+              <h5 class="card-title">MAKEUP</h5>
+              <p class="card-text">
+                <ul><li>Party Make Up</li>
+                  <li>Engagement Make Up</li>
+                    <li>Bridal & Reception Make Up</li>
+                      <li>Base Make Up</li>
+                        <li>Eye Make Up</li></ul></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card">
+            <img src="haircut image.jpg" class="card-img-top" alt="Manicure">
+            <div class="card-body">
+              <h5 class="card-title">HAIR STYLING</h5>
+              <p class="card-text">
+                <ul> <li>Hair Cut</li>
+                  <li>Ironing</li>
+                      <li>Blow Dry</li>
+                        <li>Root Touch Up</li>
+                          <li>Shampoo & Conditioning</li>
+                          </ul></p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            
+              <!-- For Men Section -->
+              <section class="services py-5">
+                <div class="container">
+                  <h2 class="text-center mb-4">For Men</h2>
+                  <div class="row">
+                    <!-- Hair Cut and Finish -->
+                    <div class="col-md-4 mb-4">
+                      <div class="card">
+                        <img src="mens haircut.jpg" class="card-img-top" alt="Hair Cut and Finish">
+                        <div class="card-body">
+                          <h5 class="card-title">HAIR CUT AND FINISH</h5>
+                          <p class="card-text">
+                            <ul>
+                              <li>Cut and Hair Care</li>
+                              <li>Shampoo & Conditioning</li>
+                              <li>Beard Styling</li>
+                              <li>Hair/Beard Colouring</li>
+                            </ul>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Hair Color -->
+                    <div class="col-md-4 mb-4">
+                      <div class="card">
+                        <img src="men haircolor.jpg" class="card-img-top" alt="Hair Color">
+                        <div class="card-body">
+                          <h5 class="card-title">HAIR COLOR</h5>
+                          <p class="card-text">
+                            <ul>
+                              <li>Hair Color (Ammonia and Ammonia Free)</li>
+                              <li>Highlights</li>
+                              <li>Beard color</li>
+                              <li>Hair Color</li>
+                            </ul>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Hair Texture -->
+                    <div class="col-md-4 mb-4">
+                      <div class="card">
+                        <img src="hair texture.jpg" class="card-img-top" alt="Hair Texture">
+                        <div class="card-body">
+                          <h5 class="card-title">HAIR TEXTURE</h5>
+                          <p class="card-text">
+                            <ul>
+                              <li>Straightening</li>
+                              <li>Smoothening</li>
+                              <li>Rebonding</li>
+                              <li>Perming</li>
+                            </ul>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Hair Treatments -->
+                    <div class="col-md-4 mb-4">
+                      <div class="card">
+                        <img src="hair treatments.jpg" class="card-img-top" alt="Hair Treatments">
+                        <div class="card-body">
+                          <h5 class="card-title">HAIR TREATMENTS</h5>
+                          <p class="card-text">
+                            <ul>
+                              <li>Hair Spa</li>
+                              <li>Advanced Moisturising</li>
+                              <li>Scalp Treatments</li>
+                              <li>Colour Protection</li>
+                            </ul>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Skin Care -->
+                    <div class="col-md-4 mb-4">
+                      <div class="card">
+                        <img src="men skincare.jpg" class="card-img-top" alt="Skin Care">
+                        <div class="card-body">
+                          <h5 class="card-title">SKIN CARE</h5>
+                          <p class="card-text">
+                            <ul>
+                              <li>Clean-Ups</li>
+                              <li>Facials</li>
+                              <li>Organic Treatments</li>
+                              <li>Manicure and Pedicure</li>
+                            </ul>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Beard Grooming -->
+                    <div class="col-md-4 mb-4">
+                      <div class="card">
+                        <img src="beard treatment.jpg" class="card-img-top" alt="Beard Grooming">
+                        <div class="card-body">
+                          <h5 class="card-title">BEARD GROOMING</h5>
+                          <p class="card-text">
+                            <ul>
+                              <li>Beard Trim</li>
+                              <li>Beard Color</li>
+                              <li>Luxury Shave and Beard Spa</li>
+                              <li>Beard Styling</li>
+                            </ul>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            
+
+  <!-- Offers -->
+  <section class="offers bg-beige py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">Special Offers</h2>
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Family Package</h5>
+              <p class="card-text">20% off for families of 3 or more!</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">First-Time Client</h5>
+              <p class="card-text">10% off your first visit!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Media -->
+  <section class="social text-center py-5">
+    <div class="container">
+      <h2 class="mb-4">Follow Us</h2>
+      <a href="https://www.facebook.com/AttitudeSalonGurgaon/" target="_blank" class="mx-3"><img src="https://img.icons8.com/ios-filled/50/B56A4A/facebook-new.png" alt="Facebook"></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4">
+    <div class="container text-center">
+      <p>ATTITUDE - The Family Salon | Shop No -132&142, Attitude The Family Saloon, Vyapar Kendra, Sector 43-122002</p>
+      <p>Email: anil.khatana1977@gmail.com| Phone: 07947134058</p>
+      <p>Follow us on <a href="https://www.facebook.com/AttitudeSalonGurgaon/" target="_blank" class="text-orange">Facebook</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

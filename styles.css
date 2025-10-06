@@ -1,0 +1,126 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  background-color: #D68A6A; /* Peachy-brown from signage */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+}
+
+.attitude {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800; /* ExtraBold */
+  font-size: 2rem;
+  color: #FFFFFF; /* White */
+}
+
+.family-salon {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  color: #FFFFFF; /* White */
+}
+
+.navbar-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bg-beige {
+  background-color: #D68A6A; /* Peachy-brown */
+}
+
+.nav-link {
+  color: #FFFFFF; /* White */
+}
+
+.nav-link:hover {
+  color: #B56A4A; /* Darker peachy-brown */
+}
+
+.hero {
+  background: url('images/new-hero-background.jpg') no-repeat center center;
+  background-size: cover;
+  color: #FFFFFF; /* White */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero h1 .attitude {
+  font-size: 4rem;
+}
+
+.hero p {
+  font-size: 1.25rem;
+}
+
+.btn-orange {
+  background-color: #B56A4A; /* Darker peachy-brown */
+  border-color: #B56A4A;
+  color: #FFFFFF; /* White */
+}
+
+.btn-orange:hover {
+  background-color: #9B4A2F;
+  border-color: #9B4A2F;
+}
+
+.card {
+  border: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  background-color: #FFFFFF; /* White */
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+.offers {
+  background-color: #D68A6A; /* Peachy-brown */
+}
+
+.social img {
+  width: 40px;
+  transition: transform 0.3s;
+}
+
+.social img:hover {
+  transform: scale(1.1);
+}
+
+footer {
+  background-color: #333;
+}
+
+footer a.text-orange {
+  color: #B56A4A; /* Darker peachy-brown */
+}
+
+footer a.text-orange:hover {
+  color: #9B4A2F;
+}
+
+.map-embed iframe {
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero h1 .attitude {
+    font-size: 3rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .card-img-top {
+    height: 150px;
+  }
+}
